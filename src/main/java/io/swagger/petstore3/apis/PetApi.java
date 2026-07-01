@@ -16,7 +16,6 @@ import io.swagger.petstore3.Server;
 import io.swagger.petstore3.exceptions.ApiException;
 import io.swagger.petstore3.http.request.HttpMethod;
 import io.swagger.petstore3.http.response.ApiResponse;
-import io.swagger.petstore3.models.ApiResponse;
 import io.swagger.petstore3.models.Category;
 import io.swagger.petstore3.models.Pet;
 import io.swagger.petstore3.models.PetStatus;
@@ -556,7 +555,7 @@ public final class PetApi extends BaseApi {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<ApiResponse> uploadFile(
+    public ApiResponse<io.swagger.petstore3.models.ApiResponse> uploadFile(
             final long petId,
             final String additionalMetadata,
             final FileWrapper body) throws ApiException, IOException {
@@ -570,7 +569,7 @@ public final class PetApi extends BaseApi {
      * @param  body  Optional parameter:
      * @return    Returns the ApiResponse wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<ApiResponse>> uploadFileAsync(
+    public CompletableFuture<ApiResponse<io.swagger.petstore3.models.ApiResponse>> uploadFileAsync(
             final long petId,
             final String additionalMetadata,
             final FileWrapper body) {
@@ -584,11 +583,11 @@ public final class PetApi extends BaseApi {
     /**
      * Builds the ApiCall object for uploadFile.
      */
-    private ApiCall<ApiResponse<ApiResponse>, ApiException> prepareUploadFileRequest(
+    private ApiCall<ApiResponse<io.swagger.petstore3.models.ApiResponse>, ApiException> prepareUploadFileRequest(
             final long petId,
             final String additionalMetadata,
             final FileWrapper body) {
-        return new ApiCall.Builder<ApiResponse<ApiResponse>, ApiException>()
+        return new ApiCall.Builder<ApiResponse<io.swagger.petstore3.models.ApiResponse>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
                 .requestBuilder(requestBuilder -> requestBuilder
                         .server(Server.ENUM_DEFAULT.value())
